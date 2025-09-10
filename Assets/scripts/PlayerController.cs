@@ -11,27 +11,25 @@ public class PlayerController : Singleton<PlayerController>
 
     void Update()
     {
-        handleJump();
+        handleBirdJump();
     }
+    
 
     void FixedUpdate()
     {
         if (m_BirdJump)
         {
-            // לאפס מהירות כדי "לנצח" נפילה חזקה
             m_Bird.RigidBody2D.linearVelocity = Vector2.zero;
-
-            // דחף מיידי – בלי להכפיל ב-fixedDeltaTime
             m_Bird.RigidBody2D.AddForce(Vector2.up * m_JumpForce, ForceMode2D.Impulse);
-
-            // לצרוך את הדגל
             m_BirdJump = false;
         }
     }
 
-    void handleJump()
+    void handleBirdJump()
     {
-        if (Input.GetKeyDown(KeyCode.Space)) 
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) 
             m_BirdJump = true;
     }
+    
+    
 }

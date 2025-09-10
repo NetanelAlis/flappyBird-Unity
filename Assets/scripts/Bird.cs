@@ -11,10 +11,19 @@ public Rigidbody2D RigidBody2D => m_RigidBody2D;
     {
         
     }
+    
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            GameManager.Instance.GameOver();
+        }
     }
 }
