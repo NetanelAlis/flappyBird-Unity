@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DefaultNamespace;
 using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -8,16 +9,14 @@ public class GameManager : DefaultNamespace.Singleton<GameManager>
 {
     [SerializeField] private Pipe pipeTemplate;
     [SerializeField] private float pipeSpeed = 2;
-
     private readonly int kPoolSize = 1;
     private readonly float kSpawnTriggerX = -3.5f;
     private readonly float kRightEdgeX = 3.5f;
-    
     private int score = 0;
-    private bool isRunning;
     private int lastIdx;
     private bool createFirstPipe = true;
     private BestObjectPool<Pipe> pool;
+    public GameState m_GameState { get; set; } = GameState.NotStarted;
 
     private void Awake()
     {
@@ -28,9 +27,9 @@ public class GameManager : DefaultNamespace.Singleton<GameManager>
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
-            isRunning = true;
+            m_GameState = GameState.InProgress;
 
-        if (!isRunning)
+        if (m_GameState != GameState.InProgress)
             return;
 
         if (createFirstPipe)
@@ -71,5 +70,11 @@ public class GameManager : DefaultNamespace.Singleton<GameManager>
                pipe.makeActive(false, pipeSpeed);
             }
         }
+    }
+
+    public void OnStart()
+    {
+        score = 0;
+        m_GameState = GameState.InProgress;
     }
 }

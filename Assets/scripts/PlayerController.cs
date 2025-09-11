@@ -6,12 +6,22 @@ public class PlayerController : Singleton<PlayerController>
 {
     [SerializeField] private Bird m_Bird;
     [SerializeField] private float m_JumpForce = 5f;
-
     private bool m_BirdJump;
+    private bool m_PlayerActive;
+
+    void Start()
+    {
+        m_BirdJump = false;
+        m_Bird.RigidBody2D.gravityScale = 0;
+    }
 
     void Update()
     {
-        handleBirdJump();
+        if (GameManager.Instance.m_GameState == GameState.InProgress)
+        {
+            handleBirdJump();
+        }
+        
     }
     
 
@@ -27,9 +37,14 @@ public class PlayerController : Singleton<PlayerController>
 
     void handleBirdJump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) 
+        if (Input.GetKeyDown(KeyCode.Space)) 
             m_BirdJump = true;
     }
-    
+
+    public void MakeActive()
+    {
+        m_PlayerActive = true;
+        m_Bird.RigidBody2D.gravityScale = 2;
+    }
     
 }

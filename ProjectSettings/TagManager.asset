@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Obstacle
+  - spawnPoint
+  - Spawn
+  - AddScore
   layers:
   - Default
   - TransparentFX
