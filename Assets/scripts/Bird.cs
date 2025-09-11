@@ -8,11 +8,6 @@ private readonly float gravity = 2f;
 public Rigidbody2D RigidBody2D => m_RigidBody2D;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        stayOnAir();
-    }
-    
 
     // Update is called once per frame
     void Update()
@@ -27,9 +22,5 @@ public Rigidbody2D RigidBody2D => m_RigidBody2D;
             GameManager.Instance.GameOver();
         }
     }
-
-    private void stayOnAir()
-    {
-        RigidBody2D.gravityScale = 0;
-    }
+    
 }

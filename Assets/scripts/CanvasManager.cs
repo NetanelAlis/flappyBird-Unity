@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using DefaultNamespace;
+using TMPro;
+using UnityEditor;
 using UnityEngine;
 
 public class CanvasManager : Singleton<CanvasManager>
@@ -6,7 +9,10 @@ public class CanvasManager : Singleton<CanvasManager>
     [SerializeField] private GameObject m_Logo;
     [SerializeField] private GameObject m_StartScreen;
     [SerializeField] private GameObject m_MenuScreen;
-
+    [SerializeField] private List<TextMeshProUGUI> m_leaderBoard;
+    [SerializeField] private TextMeshProUGUI m_Score;
+    
+    
     private void Start()
     {
         m_Logo.SetActive(true);
@@ -17,12 +23,42 @@ public class CanvasManager : Singleton<CanvasManager>
     public void OnStartButtonClickedHandler()
     {
         GameManager.Instance.OnStart();
-        PlayerController.Instance.MakeActive;
+        PlayerController.Instance.MakeActive();
+        m_Logo.SetActive(false);
+        m_StartScreen.SetActive(false);
+        m_MenuScreen.SetActive(false);
+    }
+    
+    public void OnReStartButtonClickedHandler()
+    {
+        GameManager.Instance.OnStart();
+        PlayerController.Instance.MakeActive();
         m_Logo.SetActive(false);
         m_StartScreen.SetActive(false);
         m_MenuScreen.SetActive(false);
     }
 
+    public void ShowMenu(int score, List<int> leaderBoard)
+    {
+        m_Logo.SetActive(false);
+        m_MenuScreen.SetActive(true);
+        m_Score.text = "Score: " + score;
 
+        for (int i = 0; i < leaderBoard.Count; i++)
+        {
+            m_leaderBoard[i].text = (i+1) +  ". " + leaderBoard[i];
+        
+        }
+
+    }
+    
+    public void OnQuitButtonClickedHandler()
+    {
+#if UNITY_EDITOR
+        EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
 
 }

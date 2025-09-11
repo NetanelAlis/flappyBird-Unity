@@ -17,7 +17,7 @@ public class PlayerController : Singleton<PlayerController>
 
     void Update()
     {
-        if (GameManager.Instance.m_GameState == GameState.InProgress)
+        if (m_PlayerActive)
         {
             handleBirdJump();
         }
@@ -44,7 +44,15 @@ public class PlayerController : Singleton<PlayerController>
     public void MakeActive()
     {
         m_PlayerActive = true;
+        m_Bird.transform.position = new Vector3(-0.5f, 0, 0);
         m_Bird.RigidBody2D.gravityScale = 2;
     }
-    
+
+    public void MakeInactive()
+    {
+        m_PlayerActive = false;
+        m_Bird.RigidBody2D.linearVelocity = Vector2.zero;
+        m_Bird.RigidBody2D.angularVelocity = 0;
+        m_Bird.RigidBody2D.gravityScale = 0;
+    }
 }
