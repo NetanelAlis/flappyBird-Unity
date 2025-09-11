@@ -11,6 +11,7 @@ public class CanvasManager : Singleton<CanvasManager>
     [SerializeField] private GameObject m_MenuScreen;
     [SerializeField] private List<TextMeshProUGUI> m_leaderBoard;
     [SerializeField] private TextMeshProUGUI m_Score;
+    [SerializeField] private TextMeshProUGUI m_CurrentGameScore;
     
     
     private void Start()
@@ -18,6 +19,7 @@ public class CanvasManager : Singleton<CanvasManager>
         m_Logo.SetActive(true);
         m_StartScreen.SetActive(true);
         m_MenuScreen.SetActive(false);
+        m_CurrentGameScore.gameObject.SetActive(false);
     }
     
     public void OnStartButtonClickedHandler()
@@ -27,6 +29,9 @@ public class CanvasManager : Singleton<CanvasManager>
         m_Logo.SetActive(false);
         m_StartScreen.SetActive(false);
         m_MenuScreen.SetActive(false);
+        m_CurrentGameScore.gameObject.SetActive(true);
+        m_CurrentGameScore.text = "0";
+
     }
     
     public void OnReStartButtonClickedHandler()
@@ -36,6 +41,9 @@ public class CanvasManager : Singleton<CanvasManager>
         m_Logo.SetActive(false);
         m_StartScreen.SetActive(false);
         m_MenuScreen.SetActive(false);
+        m_CurrentGameScore.gameObject.SetActive(true);
+        m_CurrentGameScore.text = "0";
+
     }
 
     public void ShowMenu(int score, List<int> leaderBoard)
@@ -43,7 +51,7 @@ public class CanvasManager : Singleton<CanvasManager>
         m_Logo.SetActive(false);
         m_MenuScreen.SetActive(true);
         m_Score.text = "Score: " + score;
-
+        m_CurrentGameScore.gameObject.SetActive(false);
         for (int i = 0; i < leaderBoard.Count; i++)
         {
             m_leaderBoard[i].text = (i+1) +  ". " + leaderBoard[i];
@@ -59,6 +67,11 @@ public class CanvasManager : Singleton<CanvasManager>
 #else
         Application.Quit();
 #endif
+    }
+
+    public void UpdateGameScore(int score)
+    {
+        m_CurrentGameScore.text = score + "";
     }
 
 }

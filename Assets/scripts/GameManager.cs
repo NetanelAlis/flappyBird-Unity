@@ -18,7 +18,6 @@ public class GameManager : DefaultNamespace.Singleton<GameManager>
     private bool createFirstPipe = true;
     private BestObjectPool<Pipe> pool;
     public GameState m_GameState { get; set; } = GameState.NotStarted;
-    [SerializeField] private TextMeshProUGUI m_ScoreText;
     private List<int> m_LeaderBoardScores;
 
 
@@ -63,7 +62,7 @@ public class GameManager : DefaultNamespace.Singleton<GameManager>
     public void IncreaseScore()
     {
         this.score++;
-        Debug.Log("Score: " + this.score);
+        CanvasManager.Instance.UpdateGameScore(score);
     }
 
     public void GameOver()
